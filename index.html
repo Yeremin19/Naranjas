@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Juguería de Jhosep — Natural & Fresco</title>
+
+    <!-- Fonts & icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css" />
+
+</head>
+<body>
+    <header class="header">
+        <div class="container header-inner">
+            <div class="brand">
+                <svg class="logo" viewBox="0 0 24 24" width="36" height="36" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" fill="#ff8c42"></circle>
+                    <path d="M6 12c0-3.3 2.7-6 6-6" stroke="#fff" stroke-width="1.2" fill="none"/>
+                </svg>
+                <div>
+                    <h1>Juguería de Jhosep</h1>
+                    <small>El mejor jugo de naranja natural</small>
+                </div>
+            </div>
+
+            <div class="controls">
+                <input id="searchInput" type="search" placeholder="Buscar productos..." aria-label="Buscar productos">
+                <button id="themeToggle" class="icon-btn" title="Cambiar tema">🌙</button>
+                <button id="cartToggle" class="cart-btn" title="Abrir carrito">
+                    🛒 <span id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="hero" id="inicio">
+            <div class="container hero-grid">
+                <div class="hero-text">
+                    <h2>El Jugo de Naranja Más Fresco</h2>
+                    <p>100% natural, recién exprimido y lleno de vitaminas para tu día. Listo en minutos.</p>
+                    <div class="hero-actions">
+                        <button onclick="document.getElementById('productos').scrollIntoView({behavior:'smooth'})">Ver Productos</button>
+                        <button class="secondary" onclick="openWhatsApp()">Pedir por WhatsApp</button>
+                    </div>
+                </div>
+                <div class="hero-media" aria-hidden="true">
+                    <!-- Replace SVG with actual image file, displayed inside a circular mask -->
+                    <div class="hero-orange-wrap">
+                        <img src="Naranja.png" alt="Naranja" class="hero-orange-img">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUCTS -->
+        <section id="productos" class="productos container">
+            <h2>Nuestros Productos</h2>
+            <div id="productosGrid" class="productos-grid" aria-live="polite">
+                <!-- JS renders cards here -->
+            </div>
+        </section>
+
+        <!-- BENEFICIOS -->
+        <section id="beneficios" class="beneficios">
+            <div class="container">
+                <h2>¿Por qué elegirnos?</h2>
+                <div class="beneficios-grid">
+                    <div class="beneficio">
+                        <div class="ico">🍊</div>
+                        <h3>100% Natural</h3>
+                        <p>Sin conservantes ni azúcares añadidos.</p>
+                    </div>
+                    <div class="beneficio">
+                        <div class="ico">💪</div>
+                        <h3>Rico en Vitamina C</h3>
+                        <p>Ideal para potenciar tu día.</p>
+                    </div>
+                    <div class="beneficio">
+                        <div class="ico">⏱️</div>
+                        <h3>Recién Exprimido</h3>
+                        <p>Preparado a diario para máxima frescura.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACTO -->
+        <section id="contacto" class="contacto container">
+            <h2>Contáctanos</h2>
+            <div class="contacto-grid">
+                <div class="contacto-info">
+                    <p data-icon="📞"><strong>Teléfono:</strong> +51 964 570 455</p>
+                    <p data-icon="✉️"><strong>Email:</strong> jugueriadejhosep@gmail.com</p>
+                    <p data-icon="📍"><strong>Dirección:</strong> Parque Ginebra, Huaraz</p>
+                    <p data-icon="⏰"><strong>Horario:</strong> Lun - Dom: 8:00 AM - 5:00 PM</p>
+                </div>
+                <form id="contactForm" class="contacto-form" autocomplete="off">
+                    <input type="text" id="contactName" placeholder="Tu nombre" required>
+                    <input type="email" id="contactEmail" placeholder="Tu email" required>
+                    <textarea id="contactMessage" rows="4" placeholder="Tu mensaje" required></textarea>
+                    <button type="submit" class="primary full">Enviar Mensaje</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <!-- Orange SVG placed before the brand text (decorative) -->
+                    <svg class="footer-orange" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                        <defs>
+                            <radialGradient id="oGrad" cx="30%" cy="30%">
+                                <stop offset="0%" stop-color="#fff6e6" />
+                                <stop offset="50%" stop-color="#ffd39a" />
+                                <stop offset="100%" stop-color="#ff8c42" />
+                            </radialGradient>
+                        </defs>
+                        <circle cx="32" cy="32" r="26" fill="url(#oGrad)" stroke="#e66030" stroke-width="2" />
+                        <path d="M20 24c2-4 8-8 16-6" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.9" />
+                        <g transform="translate(40,6) rotate(20)">
+                            <path d="M0 0c4 2 6 6 4 10" fill="#6bb34b" />
+                        </g>
+                    </svg>
+                    <i class="fas fa-lemon" aria-hidden="true"></i>
+                    <span> Jugueria de Jhosep</span>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <p>&copy; 2025 Jugueria de Jhosep. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- SIDEBAR CART -->
+    <aside id="cartSidebar" class="cart-sidebar" aria-hidden="true">
+        <div class="cart-header">
+            <h3>Tu pedido</h3>
+            <button id="closeCart" class="icon-btn">✖</button>
+        </div>
+        <div id="cartItems" class="cart-items">
+            <!-- JS renders items -->
+        </div>
+
+        <div class="cart-summary">
+            <div class="summary-row">
+                <span>Subtotal</span><strong id="subtotalText">S/ 0.00</strong>
+            </div>
+            <div class="summary-row discount-row" id="discountRow" style="display:none;">
+                <span>Descuento (10%)</span><strong id="discountText">- S/ 0.00</strong>
+            </div>
+            <div class="summary-row total-row">
+                <span>Total</span><strong id="totalText">S/ 0.00</strong>
+            </div>
+
+            <button id="checkoutBtn" class="primary full">Proceder al Pago</button>
+            <button id="clearCartBtn" class="secondary full">Vaciar Carrito</button>
+        </div>
+    </aside>
+
+    <!-- CLIENT FORM MODAL -->
+    <div id="clientModal" class="modal" aria-hidden="true">
+        <div class="modal-panel">
+            <h3>Datos para el pedido</h3>
+            <form id="clientForm" autocomplete="off">
+                <input id="clientName" type="text" placeholder="Nombre completo" required>
+                <input id="clientPhone" type="tel" placeholder="Teléfono (ej. 964570455)" required>
+                <input id="clientAddress" type="text" placeholder="Dirección de entrega (opcional)" >
+                <div class="modal-actions">
+                    <button type="submit" class="primary">Confirmar pedido</button>
+                    <button type="button" id="cancelClient" class="secondary">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast" aria-live="polite"></div>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+</html>
+
